@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday 💌</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: Georgia, "Times New Roman", serif;
+            background:
+                radial-gradient(circle at 20% 20%, #ffd6e7 0, transparent 25%),
+                radial-gradient(circle at 80% 80%, #d9d0ff 0, transparent 25%),
+                linear-gradient(135deg, #fff1f7, #eee9ff);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #493b4a;
+        }
+
+        /* Floating background particles */
+
+        .particle {
+            position: fixed;
+            pointer-events: none;
+            animation: float 7s linear infinite;
+            opacity: 0.7;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(110vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            15% {
+                opacity: 0.8;
+            }
+
+            85% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-15vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main container */
+
+        .container {
+            width: 100%;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+            padding: 30px;
+        }
+
+        /* Envelope */
+
+        .envelope-area {
+            text-align: center;
+            transition: 1s ease;
+        }
+
+        .small-text {
+            margin-bottom: 25px;
+            font-size: 18px;
+            letter-spacing: 3px;
+            color: #80677b;
+        }
+
+        .envelope {
+            width: 330px;
+            height: 220px;
+            position: relative;
+            cursor: pointer;
+            margin: auto;
+            filter: drop-shadow(0 20px 30px rgba(92, 65, 100, 0.2));
+        }
+
+        .envelope-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #e9a9c2;
+            border-radius: 8px;
+        }
+
+        .envelope-front {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 65%;
+            background: #f4b9d0;
+            clip-path: polygon(0 0, 50% 60%, 100% 0, 100% 100%, 0 100%);
+            border-radius: 0 0 8px 8px;
+            z-index: 4;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 58%;
+            background: #f7c5d9;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: 1s ease;
+            z-index: 5;
+        }
+
+        .heart {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 43px;
+            z-index: 6;
+            transition: 0.5s;
+        }
+
+        .envelope:hover .heart {
+            transform: translate(-50%, -50%) scale(1.15);
+        }
+
+        .open-text {
+            margin-top: 25px;
+            color: #70536b;
+            font-size: 15px;
+            letter-spacing: 2px;
+        }
+
+        /* Letter */
+
+        .letter-container {
+            display: none;
+            width: 100%;
+            max-width: 850px;
+            animation: appear 1.5s ease forwards;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(40px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .paper {
+            background: rgba(255, 252, 247, 0.96);
+            border: 1px solid rgba(130, 90, 100, 0.15);
+            box-shadow:
+                0 30px 70px rgba(80, 50, 80, 0.18),
+                inset 0 0 60px rgba(255, 220, 230, 0.35);
+            border-radius: 6px;
+            padding: 55px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .paper::before {
+            content: "";
+            position: absolute;
+            left: 35px;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(220, 130, 150, 0.25);
+        }
+
+        .top-decoration {
+            text-align: center;
+            font-size: 25px;
+            letter-spacing: 10px;
+            margin-bottom: 15px;
+        }
+
+        .title {
+            text-align: center;
+            font-size: clamp(38px, 7vw, 70px);
+            color: #9d5575;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 15px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #9b8391;
+            margin-bottom: 35px;
+        }
+
+        .line {
+            width: 100px;
+            height: 1px;
+            background: #d6a0b5;
+            margin: 0 auto 35px;
+        }
+
+        .greeting {
+            font-size: 25px;
+            margin-bottom: 25px;
+            color: #654b5d;
+        }
+
+        .letter-text {
+            font-size: 18px;
+            line-height: 2;
+            color: #665564;
+        }
+
+        .letter-text p {
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            margin-top: 35px;
+            text-align: right;
+            font-size: 22px;
+            color: #8d5571;
+            font-style: italic;
+        }
+
+        .cake {
+            text-align: center;
+            font-size: 70px;
+            margin: 25px 0;
+            animation: cakeFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes cakeFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .close-button {
+            display: block;
+            margin: 30px auto 0;
+            padding: 12px 28px;
+            border: 1px solid #c58ca5;
+            background: transparent;
+            color: #87536d;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .close-button:hover {
+            background: #f4d3df;
+            transform: translateY(-2px);
+        }
+
+        /* Mobile */
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 18px;
+            }
+
+            .envelope {
+                width: 280px;
+                height: 185px;
+            }
+
+            .paper {
+                padding: 35px 28px;
+            }
+
+            .paper::before {
+                left: 15px;
+            }
+
+            .letter-text {
+                font-size: 16px;
+                line-height: 1.8;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Floating decorations -->
+
+    <div class="particle" style="left:5%; animation-delay:0s;">♡</div>
+    <div class="particle" style="left:15%; animation-delay:2s;">✦</div>
+    <div class="particle" style="left:30%; animation-delay:4s;">♡</div>
+    <div class="particle" style="left:50%; animation-delay:1s;">✧</div>
+    <div class="particle" style="left:70%; animation-delay:3s;">♡</div>
+    <div class="particle" style="left:85%; animation-delay:5s;">✦</div>
+    <div class="particle" style="left:95%; animation-delay:1.5s;">♡</div>
+
+    <div class="container">
+
+        <!-- ENVELOPE SCREEN -->
+
+        <div class="envelope-area" id="envelopeArea">
+
+            <div class="small-text">
+                A LITTLE SOMETHING FOR YOU
+            </div>
+
+            <div class="envelope" onclick="openLetter()">
+
+                <div class="envelope-back"></div>
+
+                <div class="envelope-flap" id="flap"></div>
+
+                <div class="heart">
+                    💌
+                </div>
+
+                <div class="envelope-front"></div>
+
+            </div>
+
+            <div class="open-text">
+                CLICK THE ENVELOPE TO OPEN
+            </div>
+
+        </div>
+
+
+        <!-- LETTER -->
+
+        <div class="letter-container" id="letter">
+
+            <div class="paper">
+
+                <div class="top-decoration">
+                    ✦ ♡ ✦
+                </div>
+
+                <h1 class="title">
+                    Happy Birthday
+                </h1>
+
+                <div class="subtitle">
+                    a little letter for someone special
+                </div>
+
+                <div class="line"></div>
+
+                <div class="greeting">
+                    Dear Birthday Star, ✨
+                </div>
+
+                <div class="letter-text">
+
+                    <p>
+                        Today is your day — a day to celebrate you,
+                        your smile, your memories, and all the beautiful
+                        moments that make you who you are.
+                    </p>
+
+                    <p>
+                        I hope this birthday brings you countless reasons
+                        to smile, people who make you laugh until your
+                        stomach hurts, and memories that you'll look back
+                        on years from now.
+                    </p>
+
+                    <p>
+                        May the year ahead be full of adventures,
+                        unexpected happiness, peaceful days, and dreams
+                        slowly turning into reality.
+                    </p>
+
+                    <div class="cake">
+                        🎂
+                    </div>
+
+                    <p>
+                        Never forget how special you are. Keep being
+                        yourself, keep dreaming big, and keep making
+                        ordinary moments feel a little more magical.
+                    </p>
+
+                    <p>
+                        So today, forget about everything else for a while,
+                        enjoy your cake, laugh a little louder, and make
+                        this birthday one worth remembering. ♡
+                    </p>
+
+                </div>
+
+                <div class="signature">
+                    With lots of love & good wishes,<br>
+                    Someone who cares 💗
+                </div>
+
+                <button class="close-button" onclick="closeLetter()">
+                    ↩ Close Letter
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function openLetter() {
+
+            const envelope = document.getElementById("envelopeArea");
+            const flap = document.getElementById("flap");
+            const letter = document.getElementById("letter");
+
+            flap.style.transform = "rotateX(180deg)";
+
+            setTimeout(() => {
+
+                envelope.style.display = "none";
+                letter.style.display = "block";
+
+                createConfetti();
+
+            }, 800);
+        }
+
+
+        function closeLetter() {
+
+            const envelope = document.getElementById("envelopeArea");
+            const letter = document.getElementById("letter");
+            const flap = document.getElementById("flap");
+
+            letter.style.display = "none";
+            envelope.style.display = "block";
+
+            setTimeout(() => {
+                flap.style.transform = "rotateX(0deg)";
+            }, 100);
+        }
+
+
+        function createConfetti() {
+
+            const symbols = ["♡", "✦", "✧", "🎀", "✨"];
+
+            for (let i = 0; i < 35; i++) {
+
+                const confetti = document.createElement("div");
+
+                confetti.innerHTML =
+                    symbols[Math.floor(Math.random() * symbols.length)];
+
+                confetti.style.position = "fixed";
+                confetti.style.left = Math.random() * 100 + "vw";
+                confetti.style.top = "-30px";
+                confetti.style.fontSize =
+                    Math.random() * 20 + 15 + "px";
+
+                confetti.style.zIndex = "100";
+                confetti.style.pointerEvents = "none";
+
+                document.body.appendChild(confetti);
+
+                const duration =
+                    Math.random() * 3 + 3;
+
+                confetti.animate(
+                    [
+                        {
+                            transform:
+                                "translateY(0) rotate(0deg)",
+                            opacity: 1
+                        },
+                        {
+                            transform:
+                                `translateY(110vh) rotate(${Math.random() * 720}deg)`,
+                            opacity: 0
+                        }
+                    ],
+                    {
+                        duration: duration * 1000,
+                        easing: "ease-out"
+                    }
+                );
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, duration * 1000);
+            }
+        }
+
+    </script>
+
+</body>
+</html>
